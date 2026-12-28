@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "BizFlow Business Management",
+  "short_name": "BizFlow",
+  "description": "Manage your business smarter.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6fb",
+  "theme_color": "#315cf5",
+  "icons": [
+    {
+      "src": "./icons/bizflow.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#315cf5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BizFlow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101a2c">
+    <title>BizFlow | Business Management</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- SEASONAL DECORATIONS -->
+<div id="seasonal-effects" aria-hidden="true"></div>
+
+     
+<!-- MAIN APPLICATION -->
+<div id="app-container" class="app-container" hidden>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <div>
+                <h2>BizFlow</h2>
+                <small>Business Management</small>
+            </div>
+        </div>
+
+        <div class="business-profile">
+            <div class="business-avatar">B</div>
+            <div>
+                <strong id="sidebar-business-name">My Business</strong>
+                <small id="sidebar-user-name">Business Owner</small>
+            </div>
+        </div>
+
+        <nav class="main-navigation">
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <button class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <p class="nav-heading">BUSINESS OPERATIONS</p>
+
+            <button class="nav-link" data-page="sales">
+                <span>🛒</span> Sales & POS
+            </button>
+
+            <button class="nav-link" data-page="inventory">
+                <span>📦</span> Inventory
+            </button>
+
+            <button class="nav-link" data-page="purchases">
+                <span>🧾</span> Purchases
+            </button>
+
+            <button class="nav-link" data-page="expenses">
+                <span>💳</span> Expenses
+            </button>
+
+            <button class="nav-link" data-page="customers">
+                <span>👥</span> Customers
+            </button>
+
+            <button class="nav-link" data-page="suppliers">
+                <span>🏢</span> Suppliers
+            </button>
+
+            <p class="nav-heading">MANAGEMENT</p>
+
+            <button class="nav-link" data-page="reports">
+                <span>📊</span> Financial Reports
+            </button>
+
+            <button class="nav-link" data-page="calculator">
+                <span>🧮</span> Business Calculator
+            </button>
+
+            <button class="nav-link" data-page="julieth">
+                <span>✦</span> Julieth AI
+            </button>
+
+            <button class="nav-link" data-page="security">
+                <span>🛡️</span> Security Center
+            </button>
+
+            <div id="owner-navigation" hidden>
+                <p class="nav-heading">OWNER CONTROL</p>
+                <button class="nav-link" data-page="owner-console">
+                    <span>⚙</span> Owner Console
+                </button>
+            </div>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-link" data-page="settings">
+                <span>⚙</span> Settings
+            </button>
+
+            <button class="nav-link" id="logout-button">
+                <span>↪</span> Sign Out
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- RIGHT SIDE -->
+    <main class="main-area">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p id="current-date">Your business overview</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button id="theme-toggle" title="Change appearance">
+                    ◐
+                </button>
+
+                <button id="notification-button" title="Notifications">
+                    🔔
+                </button>
+
+                <div class="profile-circle" id="topbar-avatar">B</div>
+            </div>
+        </header>
+
+
+        <!-- SEASONAL MESSAGE -->
+        <div id="seasonal-banner" hidden>
+            <span id="seasonal-icon"></span>
+            <div>
+                <strong id="seasonal-title"></strong>
+                <p id="seasonal-message"></p>
+            </div>
+            <button id="dismiss-seasonal" type="button">×</button>
+        </div>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-section">
+                <div>
+                    <h2>Welcome to BizFlow 👋</h2>
+                    <p>Here is what is happening in your business.</p>
+                </div>
+
+                <select id="dashboard-period">
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                    <option value="year">This Year</option>
+                    <option value="custom">Custom Dates</option>
+                </select>
+            </div>
+
+            <div id="custom-dashboard-dates" hidden>
+                <label>From</label>
+                <input type="date" id="dashboard-start">
+
+                <label>To</label>
+                <input type="date" id="dashboard-end">
+            </div>
+
+            <div class="summary-grid">
+
+                <article class="summary-card">
+                    <span>Total Sales</span>
+                    <h2 id="dashboard-sales">TZS 0</h2>
+                    <small>Revenue</small>
+                </article>
+
+                <article class="summary-card">
+                    <span>Expenses</span>
+                    <h2 id="dashboard-expenses">TZS 0</h2>
+                    <small>Business expenses</small>
+                </article>
+
+                <article class="summary-card">
+                    <span>Gross Profit</span>
+                    <h2 id="dashboard-gross-profit">TZS 0</h2>
+                    <small>Before expenses</small>
+                </article>
+
+                <article class="summary-card">
+                    <span>Net Profit / Loss</span>
+                    <h2 id="dashboard-net-profit">TZS 0</h2>
+                    <small>Final result</small>
+                </article>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="content-card">
+                    <h3>Recent Transactions</h3>
+                    <div id="recent-transactions">
+                        No transactions yet.
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Julieth's Business Alerts</h3>
+                    <div id="dashboard-alerts">
+                        Your business alerts will appear here.
+                    </div>
+
+                    <button id="daily-report-button" type="button">
+                        View Daily Report
+                    </button>
+
+                    <div id="daily-report"></div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SALES -->
+        <section id="sales" class="page">
+            <div class="section-intro">
+                <h2>Sales & Point of Sale</h2>
+                <p>Record sales and manage your daily transactions.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Record New Sale</h3>
+
+                <form id="sales-form">
+                    <label>Product</label>
+                    <select id="sale-product" required></select>
+
+                    <label>Selling unit</label>
+                    <select id="sale-unit">
+                        <option value="unit">Individual Unit</option>
+                        <option value="package">Package</option>
+                    </select>
+
+                    <label>Quantity</label>
+                    <input type="number" id="sale-quantity"
+                        min="1" required>
+
+                    <label>Date</label>
+                    <input type="date" id="sale-date" required>
+
+                    <button type="submit">Record Sale</button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h3>Sales History</h3>
+                <div class="table-container">
+                    <table id="sales-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Profit</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- INVENTORY -->
+        <section id="inventory" class="page">
+            <div class="section-intro">
+                <h2>Inventory Management</h2>
+                <p>Know what you have in stock and what needs restocking.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Add New Product</h3>
+
+                <form id="inventory-form">
+
+                    <label>Product name</label>
+                    <input type="text" id="product-name" required>
+
+                    <label>Category</label>
+                    <input type="text" id="product-category">
+
+                    <label>Individual unit name</label>
+                    <input type="text" id="product-unit"
+                        placeholder="e.g. Bottle" required>
+
+                    <label>Opening stock (individual units)</label>
+                    <input type="number" id="product-quantity"
+                        min="0" required>
+
+                    <label>Cost per individual unit (TZS)</label>
+                    <input type="number" id="product-cost"
+                        min="0" required>
+
+                    <label>Selling price per individual unit (TZS)</label>
+                    <input type="number" id="product-price"
+                        min="0" required>
+
+                    <h4>Package Information</h4>
+
+                    <label>Package name</label>
+                    <input type="text" id="package-name"
+                        placeholder="e.g. Crate">
+
+                    <label>Units inside package</label>
+                    <input type="number" id="package-size" min="1">
+
+                    <label>Selling price per package (TZS)</label>
+                    <input type="number" id="package-price" min="0">
+
+                    <button type="submit">Save Product</button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h3>Available Stock</h3>
+                <div class="table-container">
+                    <table id="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Stock</th>
+                                <th>Unit Price</th>
+                                <th>Package</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PURCHASES -->
+        <section id="purchases" class="page">
+            <div class="section-intro">
+                <h2>Purchases</h2>
+                <p>Record stock purchased from your suppliers.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Record Purchase</h3>
+
+                <form id="purchases-form">
+                    <label>Product</label>
+                    <select id="purchase-product" required></select>
+
+                    <label>Purchase unit</label>
+                    <select id="purchase-unit">
+                        <option value="unit">Individual Units</option>
+                        <option value="package">Packages</option>
+                    </select>
+
+                    <label>Quantity purchased</label>
+                    <input type="number" id="purchase-quantity"
+                        min="1" required>
+
+                    <label>Total purchase cost (TZS)</label>
+                    <input type="number" id="purchase-cost"
+                        min="0" required>
+
+                    <label>Purchase date</label>
+                    <input type="date" id="purchase-date" required>
+
+                    <button type="submit">Save Purchase</button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h3>Purchase History</h3>
+                <div class="table-container">
+                    <table id="purchases-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Total Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- EXPENSES -->
+        <section id="expenses" class="page">
+            <div class="section-intro">
+                <h2>Business Expenses</h2>
+                <p>Keep track of money spent by your business.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Record Expense</h3>
+
+                <form id="expenses-form">
+                    <label>Expense description</label>
+                    <input type="text" id="expense-description" required>
+
+                    <label>Category</label>
+                    <select id="expense-category">
+                        <option>Rent</option>
+                        <option>Electricity</option>
+                        <option>Water</option>
+                        <option>Transport</option>
+                        <option>Salaries</option>
+                        <option>Maintenance</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label>Amount (TZS)</label>
+                    <input type="number" id="expense-amount"
+                        min="1" required>
+
+                    <label>Date</label>
+                    <input type="date" id="expense-date" required>
+
+                    <button type="submit">Save Expense</button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h3>Expense History</h3>
+                <table id="expenses-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- CUSTOMERS -->
+        <section id="customers" class="page">
+            <div class="section-intro">
+                <h2>Customers</h2>
+                <p>Manage your customer records.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Add Customer</h3>
+                <form id="customer-form">
+                    <label>Customer name</label>
+                    <input type="text" id="customer-name" required>
+
+                    <label>Phone number</label>
+                    <input type="tel" id="customer-phone">
+
+                    <button type="submit">Add Customer</button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h3>Customer List</h3>
+                <table id="customers-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- SUPPLIERS -->
+        <section id="suppliers" class="page">
+            <div class="section-intro">
+                <h2>Suppliers</h2>
+                <p>Keep your supplier information organised.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Add Supplier</h3>
+                <form id="supplier-form">
+                    <label>Supplier name</label>
+                    <input type="text" id="supplier-name" required>
+
+                    <label>Phone number</label>
+                    <input type="tel" id="supplier-phone">
+
+                    <button type="submit">Add Supplier</button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h3>Supplier List</h3>
+                <table id="suppliers-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- FINANCIAL REPORTS -->
+        <section id="reports" class="page">
+            <div class="section-intro">
+                <h2>Financial Reports</h2>
+                <p>Understand your business financial performance.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Select Report Period</h3>
+
+                <label>Start date</label>
+                <input type="date" id="report-start">
+
+                <label>End date</label>
+                <input type="date" id="report-end">
+
+                <button type="button" id="generate-report">
+                    Generate Report
+                </button>
+            </div>
+
+            <div class="summary-grid">
+                <article class="summary-card">
+                    <span>Sales</span>
+                    <h2 id="report-sales">TZS 0</h2>
+                </article>
+
+                <article class="summary-card">
+                    <span>Expenses</span>
+                    <h2 id="report-expenses">TZS 0</h2>
+                </article>
+
+                <article class="summary-card">
+                    <span>Gross Profit</span>
+                    <h2 id="report-gross-profit">TZS 0</h2>
+                </article>
+
+                <article class="summary-card">
+                    <span>Net Profit / Loss</span>
+                    <h2 id="report-net-profit">TZS 0</h2>
+                </article>
+            </div>
+
+            <div class="content-card">
+                <h3>Report Details</h3>
+                <div id="report-table"></div>
+            </div>
+        </section>
+
+
+        <!-- BUSINESS CALCULATOR -->
+        <section id="calculator" class="page">
+            <div class="section-intro">
+                <h2>Business Calculator</h2>
+                <p>Calculate package prices and product quantities.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Package Calculator</h3>
+
+                <label>Price per individual unit (TZS)</label>
+                <input type="number" id="calc-unit-price">
+
+                <label>Units in one package</label>
+                <input type="number" id="calc-package-size">
+
+                <label>Number of packages</label>
+                <input type="number" id="calc-packages">
+
+                <button type="button" id="calculate-package">
+                    Calculate
+                </button>
+
+                <div id="calculator-result"></div>
+            </div>
+        </section>
+
+
+        <!-- JULIETH AI -->
+        <section id="julieth" class="page">
+            <div class="section-intro">
+                <h2>Julieth AI</h2>
+                <p>Your intelligent business assistant.</p>
+            </div>
+
+            <div class="content-card julieth-card">
+                <div class="julieth-heading">
+                    <div class="julieth-avatar">J</div>
+                    <div>
+                        <h3>Julieth</h3>
+                        <small>Your AI assistant</small>
+                    </div>
+                </div>
+
+                <div id="julieth-alerts"></div>
+
+                <div id="julieth-messages">
+                    <p>Hi! I'm Julieth. How can I help you today?</p>
+                </div>
+
+                <form id="julieth-form">
+                    <input type="text" id="julieth-input"
+                        placeholder="Ask Julieth anything..." required>
+                    <button type="submit">Send</button>
+                </form>
+
+                <button type="button" id="clear-chat">Clear Chat</button>
+
+                <div class="julieth-tools">
+                    <label for="julieth-file">Upload an image or file</label>
+                    <input type="file" id="julieth-file"
+                        accept="image/*,.pdf,.txt">
+
+                    <button type="button" id="julieth-image-upload">
+                        Analyse Upload
+                    </button>
+
+                    <button type="button" id="julieth-web-search">
+                        Web Search
+                    </button>
+
+                    <button type="button" id="julieth-video">
+                        Video Tools
+                    </button>
+
+                    <button type="button" id="julieth-voice">
+                        Voice
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECURITY CENTER -->
+        <section id="security" class="page">
+            <div class="section-intro">
+                <h2>Security Center</h2>
+                <p>Monitor your account and application security.</p>
+            </div>
+
+            <div class="summary-grid">
+                <article class="summary-card">
+                    <span>Security Status</span>
+                    <h2 id="security-status">Demo Mode</h2>
+                </article>
+
+                <article class="summary-card">
+                    <span>Blocked Attempts</span>
+                    <h2 id="blocked-attempts">0</h2>
+                </article>
+            </div>
+
+            <div class="content-card">
+                <h3>Security Activity</h3>
+                <div id="security-events"></div>
+                <div id="security-log"></div>
+            </div>
+        </section>
+
+
+        <!-- SETTINGS -->
+        <section id="settings" class="page">
+            <div class="section-intro">
+                <h2>Settings</h2>
+                <p>Customise BizFlow for your business.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Business Information</h3>
+
+                <form id="settings-form">
+                    <label>Business name</label>
+                    <input type="text" id="business-name">
+
+                    <label>Currency</label>
+                    <select id="business-currency">
+                        <option value="TZS">Tanzanian Shillings (TZS)</option>
+                    </select>
+
+                    <button type="submit">Save Settings</button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h3>Seasonal Appearance</h3>
+                <p>Give BizFlow a special appearance for different occasions.</p>
+
+                <label>Seasonal mode</label>
+                <select id="seasonal-mode">
+                    <option value="automatic">Automatic</option>
+                    <option value="manual">Manual</option>
+                    <option value="off">Off</option>
+                </select>
+
+                <label>Choose a decoration</label>
+                <select id="seasonal-theme">
+                    <option value="auto">Automatic</option>
+                    <option value="christmas">Christmas</option>
+                    <option value="halloween">Halloween</option>
+                    <option value="valentine">Valentine's Day</option>
+                    <option value="newyear">New Year</option>
+                    <option value="eid">Eid</option>
+                    <option value="easter">Easter</option>
+                    <option value="union">Union Day</option>
+                    <option value="independence">Independence Day</option>
+                    <option value="none">No Decorations</option>
+                </select>
+
+                <button type="button" id="save-seasonal-settings">
+                    Save Appearance
+                </button>
+            </div>
+
+            <div class="content-card">
+                <h3>Data Backup</h3>
+                <p>Export your business records or restore a backup.</p>
+
+                <button type="button" id="export-data">
+                    Export Backup
+                </button>
+
+                <label for="import-data">Restore backup</label>
+                <input type="file" id="import-data" accept=".json">
+            </div>
+
+            <div class="content-card">
+                <h3>Account</h3>
+                <p id="account-email"></p>
+                <button type="button" id="account-signout">
+                    Sign Out
+                </button>
+            </div>
+        </section>
+
+
+        <!-- OWNER-ONLY CONSOLE -->
+        <section id="owner-console" class="page" hidden>
+            <div class="section-intro">
+                <h2>Owner Console</h2>
+                <p>Private application management area.</p>
+            </div>
+
+            <div class="summary-grid">
+                <article class="summary-card">
+                    <span>Total Users</span>
+                    <h2 id="admin-total-users">0</h2>
+                </article>
+
+                <article class="summary-card">
+                    <span>Active Users</span>
+                    <h2 id="admin-active-users">0</h2>
+                </article>
+
+                <article class="summary-card">
+                    <span>New Users</span>
+                    <h2 id="admin-new-users">0</h2>
+                </article>
+
+                <article class="summary-card">
+                    <span>System Errors</span>
+                    <h2 id="admin-system-errors">0</h2>
+                </article>
+            </div>
+
+            <div class="content-card">
+                <h3>User Management</h3>
+                <div id="admin-users-table"></div>
+            </div>
+
+            <div class="content-card">
+                <h3>Application Usage</h3>
+                <p>AI requests: <strong id="admin-ai-requests">0</strong></p>
+                <p>Business records: <strong id="admin-business-records">0</strong></p>
+                <p>Storage used: <strong id="admin-storage-used">0</strong></p>
+                <div id="admin-usage-chart"></div>
+            </div>
+
+            <div class="content-card">
+                <h3>Recent Activity</h3>
+                <div id="admin-activity-table"></div>
+            </div>
+
+            <div class="content-card">
+                <h3>Announcements</h3>
+                <form id="admin-announcement-form">
+                    <textarea id="admin-announcement"
+                        placeholder="Write an announcement..."></textarea>
+                    <button type="submit">Publish Announcement</button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h3>Feature Controls</h3>
+
+                <label>
+                    <input type="checkbox" id="admin-feature-ai">
+                    Julieth AI
+                </label>
+
+                <label>
+                    <input type="checkbox" id="admin-feature-reports">
+                    Reports
+                </label>
+
+                <label>
+                    <input type="checkbox" id="admin-feature-inventory">
+                    Inventory
+                </label>
+
+                <label>
+                    <input type="checkbox" id="admin-feature-backup">
+                    Backup
+                </label>
+
+                <button type="button" id="admin-save-features">
+                    Save Features
+                </button>
+            </div>
+
+            <div class="content-card">
+                <h3>System Controls</h3>
+
+                <label>Application name</label>
+                <input type="text" id="admin-app-name">
+
+                <label>
+                    <input type="checkbox" id="admin-maintenance">
+                    Maintenance mode
+                </label>
+
+                <button type="button" id="admin-save-system">
+                    Save System Settings
+                </button>
+            </div>
+
+            <div class="content-card">
+                <h3>Security Overview</h3>
+                <p id="admin-security-status">Security setup pending.</p>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>BizFlow © 2026 | Business Management System</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
