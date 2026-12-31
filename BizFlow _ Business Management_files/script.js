@@ -220,7 +220,10 @@ function showPage(pageName) {
     const pages = document.querySelectorAll(".page");
 
     pages.forEach(page => {
-        page.hidden = page.id !== pageName;
+        const isActive = page.id === pageName;
+
+        page.hidden = !isActive;
+        page.classList.toggle("active", isActive);
     });
 
     document.querySelectorAll("[data-page]").forEach(button => {
@@ -236,47 +239,17 @@ function showPage(pageName) {
         title.textContent = pageTitles[pageName] || "BizFlow";
     }
 
-    if (pageName === "dashboard") {
-        renderDashboard();
-    }
-
-    if (pageName === "inventory") {
-        renderInventory();
-    }
-
-    if (pageName === "sales") {
-        renderSales();
-    }
-
-    if (pageName === "purchases") {
-        renderPurchases();
-    }
-
-    if (pageName === "expenses") {
-        renderExpenses();
-    }
-
-    if (pageName === "customers") {
-        renderCustomers();
-    }
-
-    if (pageName === "suppliers") {
-        renderSuppliers();
-    }
-
-    if (pageName === "security") {
-        renderSecurity();
-    }
-
-    if (pageName === "reports") {
-        renderReports();
-    }
-
-    if (pageName === "owner-console") {
-        renderOwnerConsole();
-    }
+    if (pageName === "dashboard") renderDashboard();
+    if (pageName === "inventory") renderInventory();
+    if (pageName === "sales") renderSales();
+    if (pageName === "purchases") renderPurchases();
+    if (pageName === "expenses") renderExpenses();
+    if (pageName === "customers") renderCustomers();
+    if (pageName === "suppliers") renderSuppliers();
+    if (pageName === "security") renderSecurity();
+    if (pageName === "reports") renderReports();
+    if (pageName === "owner-console") renderOwnerConsole();
 }
-
 function setupNavigation() {
     document.querySelectorAll("[data-page]").forEach(button => {
         button.addEventListener("click", () => {
